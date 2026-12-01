@@ -1,0 +1,101 @@
+:root {
+  --ink: #2f332e;
+  --muted: #85887f;
+  --paper: #fffdf8;
+  --cream: #f7f3eb;
+  --sage: #87967d;
+  --sage-dark: #65715e;
+  --line: #e7e2d7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--ink);
+  background: radial-gradient(circle at top left, rgba(255,255,255,.95), transparent 35%), var(--cream);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+
+.app-shell {
+  width: min(920px, 100%);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: env(safe-area-inset-top) 18px env(safe-area-inset-bottom);
+}
+
+.topbar {
+  height: 90px;
+  display: grid;
+  grid-template-columns: 56px 1fr 56px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.date-block { text-align: center; }
+.date-block p { margin: 0 0 3px; color: var(--muted); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.date-block input { width: 140px; border: 0; background: transparent; color: var(--ink); text-align: center; font-size: 18px; }
+
+.icon-button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sage-dark);
+  font: 38px/1 Georgia, serif;
+}
+.icon-button:active { background: rgba(135,150,125,.12); }
+
+.diary-card { padding: 24px 4px 18px; }
+.card-heading, .panel-heading { display: flex; align-items: center; justify-content: space-between; }
+.card-heading h1 { margin: 0; font-size: 25px; font-weight: normal; }
+.save-status { color: var(--sage-dark); font-size: 12px; opacity: .8; }
+
+textarea {
+  width: 100%;
+  resize: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  line-height: 1.75;
+}
+
+#diaryText { height: calc(100dvh - 500px); min-height: 250px; padding-top: 18px; font-size: 18px; }
+
+.extras { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: 20px; }
+.panel { min-height: 150px; padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,253,248,.72); }
+.panel h2 { margin: 0 0 10px; font-size: 16px; font-weight: normal; }
+.panel textarea { height: 100px; font-size: 14px; }
+#todoCount { color: var(--muted); font-size: 12px; }
+
+#todoForm { display: flex; gap: 7px; }
+#todoInput { min-width: 0; flex: 1; border: 0; border-bottom: 1px solid var(--line); outline: 0; background: transparent; padding: 7px 2px; font-size: 14px; }
+#todoForm button { width: 31px; height: 31px; border: 0; border-radius: 50%; background: var(--sage); color: white; font-size: 21px; }
+
+#todoList { margin: 8px 0 0; padding: 0; list-style: none; max-height: 110px; overflow-y: auto; }
+.todo-item { display: flex; align-items: center; gap: 8px; min-height: 34px; font-size: 14px; }
+.todo-item input { accent-color: var(--sage); }
+.todo-item span { flex: 1; overflow-wrap: anywhere; }
+.todo-item.done span { color: var(--muted); text-decoration: line-through; }
+.todo-item button { border: 0; background: transparent; color: var(--muted); font-size: 18px; }
+
+.install-button { display: block; width: 100%; margin: 0 0 16px; border: 0; border-radius: 12px; padding: 13px; background: var(--sage); color: white; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+@media (min-width: 700px) { #diaryText { height: 350px; } }
+
+@media (max-width: 620px) {
+  .app-shell { padding-left: 14px; padding-right: 14px; }
+  .topbar { height: 76px; }
+  .extras { grid-template-columns: 1fr; }
+  #diaryText { height: 38vh; min-height: 220px; }
+}

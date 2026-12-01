@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f3eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="My Diary">
+  <title>My Daily Diary</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <button id="previousDay" class="icon-button" aria-label="Previous day">‹</button>
+      <div class="date-block">
+        <p id="weekday"></p>
+        <label for="entryDate" class="sr-only">Choose date</label>
+        <input id="entryDate" type="date">
+      </div>
+      <button id="nextDay" class="icon-button" aria-label="Next day">›</button>
+    </header>
+
+    <section class="diary-card">
+      <div class="card-heading">
+        <h1>Dear Diary</h1>
+        <span id="saveStatus" class="save-status">Saved</span>
+      </div>
+      <textarea id="diaryText" placeholder="What happened today?" aria-label="Diary entry"></textarea>
+    </section>
+
+    <section class="extras">
+      <div class="panel">
+        <h2>Highlights</h2>
+        <textarea id="highlights" placeholder="Moments worth remembering…" aria-label="Daily highlights"></textarea>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <h2>To-do</h2>
+          <span id="todoCount"></span>
+        </div>
+        <form id="todoForm">
+          <input id="todoInput" type="text" maxlength="160" placeholder="Add a task" aria-label="New to-do item">
+          <button type="submit" aria-label="Add task">+</button>
+        </form>
+        <ul id="todoList"></ul>
+      </div>
+    </section>
+
+    <button id="installButton" class="install-button" hidden>Install diary on phone</button>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

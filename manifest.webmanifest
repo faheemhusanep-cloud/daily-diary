@@ -1,0 +1,11 @@
+{
+  "name": "My Daily Diary",
+  "short_name": "Diary",
+  "description": "A private daily diary with highlights and to-do lists",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f3eb",
+  "theme_color": "#f7f3eb",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
